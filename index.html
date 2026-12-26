@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpendWise | Student Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app-container">
+
+    <!-- Sidebar Menu -->
+    <aside class="sidebar" id="sidebar">
+        <div class="logo">
+            <span class="logo-icon">💳</span>
+            <span>SpendWise</span>
+        </div>
+
+        <p class="menu-label">MENU</p>
+
+        <nav class="navigation">
+            <button type="button" class="nav-link active" data-view="dashboard">
+                <span>⌂</span> Dashboard
+            </button>
+            <button type="button" class="nav-link" data-view="expenses">
+                <span>💸</span> Expenses
+            </button>
+            <button type="button" class="nav-link" data-view="income">
+                <span>💰</span> Income
+            </button>
+            <button type="button" class="nav-link" data-view="budgets">
+                <span>🎯</span> Budgets
+            </button>
+            <button type="button" class="nav-link" data-view="habits">
+                <span>🏆</span> Goals &amp; Bills
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <div>🎓</div>
+                <h3>Every rupee counts!</h3>
+                <p>Track daily campus spending and build smart habits.</p>
+            </div>
+            <p class="sidebar-footer">Made for Students</p>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div class="topbar-left">
+                <button type="button" class="menu-toggle" id="menu-toggle">☰</button>
+                <div>
+                    <p class="breadcrumb">SpendWise / <span id="current-page">Dashboard</span></p>
+                    <h2 id="page-heading">Dashboard</h2>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <button type="button" class="small-btn" id="theme-btn" title="Switch Light / Dark Mode">☾ Dark</button>
+                <button type="button" class="small-btn" id="reset-demo-btn" title="Restore Starter Data">↻ Reset</button>
+                <div class="profile">
+                    <div class="profile-avatar">🎓</div>
+                    <div>
+                        <strong>Student</strong>
+                        <p>Welcome back!</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- ==================== 1. DASHBOARD ==================== -->
+        <section class="view active" id="dashboard">
+            <div class="welcome-banner">
+                <div>
+                    <p class="welcome-small">YOUR STUDENT EXPENSE TRACKER</p>
+                    <h1>Every day counts toward your goals! 💳</h1>
+                    <p>Stay on top of your daily expenses, monthly budget, and savings.</p>
+                </div>
+                <div class="banner-emoji">🎓</div>
+            </div>
+
+            <div id="dashboard-alert" class="alert-banner hidden"></div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon navy">💳</div>
+                    <p>Total Balance</p>
+                    <h2 id="stat-balance">₹0</h2>
+                    <span>Income minus expenses</span>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green">💰</div>
+                    <p>Total Income</p>
+                    <h2 id="stat-income">₹0</h2>
+                    <span>Allowance &amp; pocket money</span>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon orange">💸</div>
+                    <p>Total Spent</p>
+                    <h2 id="stat-spent">₹0</h2>
+                    <span id="stat-spent-pct">0% of budget</span>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon blue">🎯</div>
+                    <p>Monthly Budget</p>
+                    <h2 id="stat-budget">₹0</h2>
+                    <span id="stat-remaining">₹0 remaining</span>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="content-card">
+                    <div class="card-heading">
+                        <div>
+                            <h3>Recent Expenses</h3>
+                            <p>Your latest spending records.</p>
+                        </div>
+                        <span class="date-label" id="today-date"></span>
+                    </div>
+
+                    <div id="dashboard-expenses" class="record-list"></div>
+
+                    <button type="button" class="text-button" data-go="expenses">
+                        View all expenses →
+                    </button>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-heading">
+                        <div>
+                            <h3>Budget &amp; Top Goal</h3>
+                            <p>Quick financial checkup.</p>
+                        </div>
+                        <button type="button" class="add-button" data-go="expenses">+</button>
+                    </div>
+
+                    <div class="progress-box">
+                        <div class="progress-top">
+                            <span>Monthly Budget Used</span>
+                            <strong id="dash-budget-pct">0%</strong>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill" id="dash-budget-bar"></div>
+                        </div>
+                    </div>
+
+                    <div id="dashboard-tip" class="tip-box"></div>
+                    <div id="dashboard-goal"></div>
+
+                    <button type="button" class="text-button" data-go="habits">
+                        View goals &amp; bills →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. EXPENSES ==================== -->
+        <section class="view" id="expenses">
+            <div class="section-header">
+                <div>
+                    <h2>My Expenses 💸</h2>
+                    <p>Track, search, sort, and export your daily campus expenses.</p>
+                </div>
+                <div class="header-actions">
+                    <button type="button" class="secondary-button" id="export-csv-btn">Export CSV</button>
+                    <button type="button" class="primary-button" id="add-expense-btn">+ Add Expense</button>
+                </div>
+            </div>
+
+            <!-- Add / Edit Expense Form -->
+            <div class="content-card form-card" id="expense-form-card">
+                <div class="card-heading">
+                    <div>
+                        <h3 id="expense-form-title">Add New Expense</h3>
+                        <p>Fill in details or click a quick campus preset below.</p>
+                    </div>
+                    <button type="button" class="close-button" id="close-expense-form">✕</button>
+                </div>
+
+                <div class="presets-row">
+                    <button type="button" class="preset-btn" data-preset="Canteen Lunch|90|Food|UPI">🍔 Canteen (₹90)</button>
+                    <button type="button" class="preset-btn" data-preset="Metro / Bus Fare|45|Transportation|UPI">🚌 Travel (₹45)</button>
+                    <button type="button" class="preset-btn" data-preset="Lab Printouts|50|Education|Cash">📚 Printouts (₹50)</button>
+                    <button type="button" class="preset-btn" data-preset="Coffee Break|120|Entertainment|UPI">☕ Coffee (₹120)</button>
+                </div>
+
+                <form id="expense-form" class="form-grid">
+                    <div class="form-group">
+                        <label for="exp-title">Expense Title *</label>
+                        <input type="text" id="exp-title" placeholder="e.g. Canteen Lunch" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="exp-amount">Amount (₹) *</label>
+                        <input type="number" id="exp-amount" placeholder="e.g. 120" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="exp-category">Category *</label>
+                        <select id="exp-category" required>
+                            <option value="Food">🍔 Food</option>
+                            <option value="Transportation">🚌 Transportation</option>
+                            <option value="Shopping">🛍️ Shopping</option>
+                            <option value="Education">📚 Education</option>
+                            <option value="Entertainment">🎬 Entertainment</option>
+                            <option value="Hostel/Rent">🏠 Hostel/Rent</option>
+                            <option value="Other">📦 Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="exp-payment">Payment Method</label>
+                        <select id="exp-payment">
+                            <option value="UPI">UPI</option>
+                            <option value="Cash">Cash</option>
+                            <option value="Card">Card</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="exp-date">Date *</label>
+                        <input type="date" id="exp-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="exp-notes">Description</label>
+                        <input type="text" id="exp-notes" placeholder="Optional note">
+                    </div>
+                    <div class="form-actions full-width">
+                        <button type="button" class="secondary-button" id="cancel-expense-form">Cancel</button>
+                        <button type="submit" class="primary-button" id="save-expense-btn">Save Expense</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Search, Category, Date & Sort Bar -->
+            <div class="filter-bar">
+                <input type="search" id="search-expense" placeholder="Search by expense name...">
+                <select id="filter-category">
+                    <option value="all">All Categories</option>
+                    <option value="Food">Food</option>
+                    <option value="Transportation">Transportation</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Education">Education</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="Hostel/Rent">Hostel/Rent</option>
+                    <option value="Other">Other</option>
+                </select>
+                <input type="date" id="filter-date" title="Filter by date">
+                <select id="sort-expense">
+                    <option value="newest">Newest First</option>
+                    <option value="highest">Highest Amount</option>
+                    <option value="lowest">Lowest Amount</option>
+                </select>
+                <button type="button" class="secondary-button" id="reset-filters-btn">Reset</button>
+            </div>
+
+            <div class="card-grid" id="expense-grid"></div>
+        </section>
+
+        <!-- ==================== 3. INCOME ==================== -->
+        <section class="view" id="income">
+            <div class="section-header">
+                <div>
+                    <h2>My Income 💰</h2>
+                    <p>Record pocket money, scholarships, and allowance from parents.</p>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <div class="card-heading">
+                    <div>
+                        <h3>Add Income</h3>
+                        <p>Keep track of money you receive.</p>
+                    </div>
+                </div>
+
+                <form id="income-form" class="form-grid">
+                    <div class="form-group">
+                        <label for="inc-title">Income Title *</label>
+                        <input type="text" id="inc-title" placeholder="e.g. Monthly Pocket Money" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="inc-category">Source *</label>
+                        <select id="inc-category">
+                            <option value="Pocket Money">Pocket Money</option>
+                            <option value="Scholarship">Scholarship</option>
+                            <option value="Parents">Parents</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="inc-amount">Amount (₹) *</label>
+                        <input type="number" id="inc-amount" placeholder="e.g. 2000" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="inc-date">Date *</label>
+                        <input type="date" id="inc-date" required>
+                    </div>
+                    <div class="form-actions full-width">
+                        <button type="submit" class="primary-button">+ Add Income</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="content-card" style="margin-top: 20px;">
+                <div class="card-heading">
+                    <div>
+                        <h3>Income History</h3>
+                        <p>All recorded allowances and income.</p>
+                    </div>
+                </div>
+                <div id="income-list" class="record-list"></div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. BUDGETS ==================== -->
+        <section class="view" id="budgets">
+            <div class="section-header">
+                <div>
+                    <h2>Budget Management 🎯</h2>
+                    <p>Set your monthly limit and track category spending bars.</p>
+                </div>
+            </div>
+
+            <div id="budget-alert" class="alert-banner hidden"></div>
+
+            <div class="content-card">
+                <div class="card-heading">
+                    <div>
+                        <h3>Monthly Budget</h3>
+                        <p id="budget-summary-text">Loading...</p>
+                    </div>
+                </div>
+
+                <form id="budget-form" class="inline-form">
+                    <input type="number" id="budget-input" min="1" required>
+                    <button type="submit" class="primary-button">Update Budget</button>
+                </form>
+
+                <div class="progress-track" style="margin-top: 16px;">
+                    <div class="progress-fill" id="budget-bar"></div>
+                </div>
+            </div>
+
+            <div class="content-card" style="margin-top: 20px;">
+                <div class="card-heading">
+                    <div>
+                        <h3>Spending by Category</h3>
+                        <p>Visual share of total expenses per category.</p>
+                    </div>
+                </div>
+                <div id="category-breakdown" class="record-list"></div>
+            </div>
+
+            <div class="content-card" style="margin-top: 20px;">
+                <div class="card-heading">
+                    <div>
+                        <h3>50 / 30 / 20 Student Budget Rule</h3>
+                        <p>A simple guide to divide your monthly allowance.</p>
+                    </div>
+                </div>
+                <div class="rule-grid">
+                    <div class="rule-card needs">
+                        <span class="rule-pct">50%</span>
+                        <h4>Needs</h4>
+                        <p>Hostel rent, mess food, books, and daily college travel.</p>
+                    </div>
+                    <div class="rule-card wants">
+                        <span class="rule-pct">30%</span>
+                        <h4>Wants</h4>
+                        <p>Cafes, movies, outings with friends, and extra shopping.</p>
+                    </div>
+                    <div class="rule-card savings">
+                        <span class="rule-pct">20%</span>
+                        <h4>Savings</h4>
+                        <p>Emergency fund, gadgets, exam fees, and hackathon trips.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. GOALS & BILLS ==================== -->
+        <section class="view" id="habits">
+            <div class="section-header">
+                <div>
+                    <h2>Habits, Goals &amp; Bills 🏆</h2>
+                    <p>Monitor payment modes, grow savings goals, and track upcoming bills.</p>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="content-card">
+                    <div class="card-heading">
+                        <div>
+                            <h3>Spending Insights</h3>
+                            <p>Automatic summary from your expenses.</p>
+                        </div>
+                    </div>
+                    <div id="habits-summary" class="record-list"></div>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-heading">
+                        <div>
+                            <h3>Payment Mode Split</h3>
+                            <p>UPI vs Cash vs Card totals.</p>
+                        </div>
+                    </div>
+                    <div id="payment-summary" class="record-list"></div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid" style="margin-top: 20px;">
+                <div class="content-card">
+                    <div class="card-heading">
+                        <div>
+                            <h3>Add Savings Goal</h3>
+                            <p>Example: Saving ₹5,000 for a new laptop.</p>
+                        </div>
+                    </div>
+                    <form id="goal-form" class="form-grid">
+                        <div class="form-group">
+                            <label for="goal-name">Goal Name *</label>
+                            <input type="text" id="goal-name" placeholder="e.g. New Laptop" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="goal-target">Target (₹) *</label>
+                            <input type="number" id="goal-target" placeholder="5000" min="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="goal-saved">Saved So Far (₹)</label>
+                            <input type="number" id="goal-saved" value="0" min="0">
+                        </div>
+                        <div class="form-actions" style="align-self: end;">
+                            <button type="submit" class="primary-button">+ Add Goal</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-heading">
+                        <div>
+                            <h3>Add Recurring Bill Reminder</h3>
+                            <p>Hostel fees, Wi-Fi bills, or bus passes.</p>
+                        </div>
+                    </div>
+                    <form id="bill-form" class="form-grid">
+                        <div class="form-group">
+                            <label for="bill-title">Bill Name *</label>
+                            <input type="text" id="bill-title" placeholder="e.g. Wi-Fi Bill" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="bill-amount">Amount (₹) *</label>
+                            <input type="number" id="bill-amount" placeholder="499" min="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="bill-date">Due Date *</label>
+                            <input type="date" id="bill-date" required>
+                        </div>
+                        <div class="form-actions" style="align-self: end;">
+                            <button type="submit" class="primary-button">+ Add Bill</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <h3 class="sub-heading">Your Savings Goals</h3>
+            <div class="card-grid" id="goals-grid"></div>
+
+            <h3 class="sub-heading">Upcoming Bill Reminders</h3>
+            <div class="card-grid" id="bills-grid"></div>
+        </section>
+
+        <footer class="page-footer">
+            SpendWise — Personal Expense Tracker for Students &bull; Built with HTML, CSS &amp; Basic JavaScript
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js" charset="UTF-8"></script>
+</body>
+</html>
