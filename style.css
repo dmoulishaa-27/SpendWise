@@ -150,7 +150,6 @@ button {
     margin-top: 18px;
 }
 
-/* Main Content */
 .main-content {
     margin-left: 245px;
     padding: 35px 45px;
@@ -244,7 +243,7 @@ button {
     to { opacity: 1; transform: translateY(0); }
 }
 
-/* Welcome Banner */
+
 .welcome-banner {
     background: linear-gradient(115deg, #142a5c, #2563eb);
     color: #ffffff;
@@ -279,7 +278,7 @@ button {
     padding-right: 18px;
 }
 
-/* Stat Cards */
+
 .stats-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -331,7 +330,7 @@ button {
     font-size: 11px;
 }
 
-/* Cards & Grids */
+
 .dashboard-grid {
     display: grid;
     grid-template-columns: 1.35fr 1fr;
@@ -402,8 +401,6 @@ button {
     color: var(--navy);
     margin: 22px 0 12px;
 }
-
-/* Buttons */
 .primary-button {
     border: none;
     background: #2563eb;
@@ -671,7 +668,6 @@ button {
     margin-top: auto;
 }
 
-/* Rule Cards & Footer */
 .rule-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -717,7 +713,7 @@ button {
     color: var(--muted);
 }
 
-/* Progress, Tips & Alerts */
+
 .progress-box {
     margin-bottom: 14px;
 }
@@ -774,7 +770,6 @@ button {
     font-size: 13px;
 }
 
-/* Responsive */
 @media (max-width: 1050px) {
     .stats-grid { grid-template-columns: repeat(2, 1fr); }
     .dashboard-grid { grid-template-columns: 1fr; }
