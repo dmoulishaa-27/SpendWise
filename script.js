@@ -1,14 +1,9 @@
-// SpendWise - Student Expense Tracker
-// Written with basic beginner-friendly JavaScript (functions, for loops, if/else, LocalStorage)
-
-// 1. Set today's date on the Dashboard and date inputs
 let todayDate = new Date().toISOString().slice(0, 10);
 document.getElementById("today-date").textContent = todayDate;
 document.getElementById("exp-date").value = todayDate;
 document.getElementById("inc-date").value = todayDate;
 document.getElementById("bill-date").value = todayDate;
 
-// 2. Light / Dark Theme Toggle
 let savedTheme = localStorage.getItem("swTheme");
 if (savedTheme === "dark") {
     document.body.classList.add("dark");
@@ -26,7 +21,6 @@ document.getElementById("theme-btn").addEventListener("click", function () {
     }
 });
 
-// 3. Switch between sidebar tabs
 function showView(viewName) {
     let allButtons = document.querySelectorAll(".nav-link");
     for (let i = 0; i < allButtons.length; i++) {
@@ -69,7 +63,6 @@ document.getElementById("menu-toggle").addEventListener("click", function () {
     document.getElementById("sidebar").classList.toggle("open");
 });
 
-// 4. Load saved data from LocalStorage (or starter sample data)
 function getDefaultExpenses() {
     return [
         { id: 1, title: "Hostel Mess Fee", amount: 3200, category: "Hostel/Rent", payment: "UPI", date: todayDate, notes: "Monthly mess bill" },
@@ -122,8 +115,6 @@ function saveData() {
     localStorage.setItem("swBills", JSON.stringify(bills));
     localStorage.setItem("swBudget", budget);
 }
-
-// Reset Starter Sample Data button
 document.getElementById("reset-demo-btn").addEventListener("click", function () {
     let ok = confirm("Reset all records back to sample student data?");
     if (ok) {
@@ -137,7 +128,6 @@ document.getElementById("reset-demo-btn").addEventListener("click", function () 
     }
 });
 
-// 5. Expenses (Add, Quick Presets, Edit, Delete, Sort, Export CSV)
 let expenseFormCard = document.getElementById("expense-form-card");
 let expenseForm = document.getElementById("expense-form");
 
@@ -158,7 +148,6 @@ function closeExpenseForm() {
 document.getElementById("close-expense-form").addEventListener("click", closeExpenseForm);
 document.getElementById("cancel-expense-form").addEventListener("click", closeExpenseForm);
 
-// Quick 1-click preset buttons
 let presetButtons = document.querySelectorAll(".preset-btn");
 for (let i = 0; i < presetButtons.length; i++) {
     presetButtons[i].addEventListener("click", function () {
@@ -241,7 +230,6 @@ document.getElementById("reset-filters-btn").addEventListener("click", function 
     renderExpenses();
 });
 
-// Export Expenses as CSV
 document.getElementById("export-csv-btn").addEventListener("click", function () {
     let csvText = "Date,Title,Category,Payment,Amount\n";
     for (let i = 0; i < expenses.length; i++) {
@@ -255,7 +243,6 @@ document.getElementById("export-csv-btn").addEventListener("click", function () 
     link.click();
 });
 
-// 6. Income (Add & Delete)
 document.getElementById("income-form").addEventListener("submit", function (event) {
     event.preventDefault();
 
@@ -292,7 +279,6 @@ function deleteIncome(index) {
     }
 }
 
-// 7. Monthly Budget
 document.getElementById("budget-form").addEventListener("submit", function (event) {
     event.preventDefault();
     let newBudget = Number(document.getElementById("budget-input").value);
@@ -303,7 +289,6 @@ document.getElementById("budget-form").addEventListener("submit", function (even
     }
 });
 
-// 8. Savings Goals & Recurring Bill Reminders
 document.getElementById("goal-form").addEventListener("submit", function (event) {
     event.preventDefault();
     let name = document.getElementById("goal-name").value.trim();
@@ -391,14 +376,14 @@ function deleteBill(index) {
     }
 }
 
-// 9. Render Functions (Update All HTML Views)
+
 function renderExpenses() {
     let searchText = document.getElementById("search-expense").value.toLowerCase();
     let selectedCategory = document.getElementById("filter-category").value;
     let selectedDate = document.getElementById("filter-date").value;
     let sortType = document.getElementById("sort-expense").value;
 
-    // Build a temporary list of matching indexes so Edit/Delete keep working
+
     let matchedIndexes = [];
     for (let i = 0; i < expenses.length; i++) {
         let item = expenses[i];
@@ -408,7 +393,7 @@ function renderExpenses() {
         matchedIndexes.push(i);
     }
 
-    // Simple bubble sort when user chooses Highest or Lowest amount
+
     if (sortType === "highest" || sortType === "lowest") {
         for (let a = 0; a < matchedIndexes.length; a++) {
             for (let b = a + 1; b < matchedIndexes.length; b++) {
@@ -510,7 +495,6 @@ function renderAll() {
     updateAlertBox("dashboard-alert", percent);
     updateAlertBox("budget-alert", percent);
 
-    // Recent Expenses
     let recentHTML = "";
     for (let i = 0; i < expenses.length && i < 4; i++) {
         let e = expenses[i];
@@ -523,7 +507,7 @@ function renderAll() {
     if (recentHTML === "") recentHTML = '<div class="empty-state">No expenses added yet.</div>';
     document.getElementById("dashboard-expenses").innerHTML = recentHTML;
 
-    // Income History
+
     let incomeHTML = "";
     for (let i = 0; i < incomes.length; i++) {
         let inc = incomes[i];
@@ -536,7 +520,7 @@ function renderAll() {
     }
     document.getElementById("income-list").innerHTML = incomeHTML;
 
-    // Category Breakdown with Visual Percentage Bars
+
     let categories = ["Food", "Transportation", "Shopping", "Education", "Entertainment", "Hostel/Rent", "Other"];
     let topCategory = "None";
     let topAmount = 0;
@@ -565,7 +549,7 @@ function renderAll() {
     }
     document.getElementById("category-breakdown").innerHTML = categoryHTML;
 
-    // Payment Mode Summary (UPI / Cash / Card)
+
     let modes = ["UPI", "Cash", "Card"];
     let paymentHTML = "";
     for (let i = 0; i < modes.length; i++) {
@@ -584,8 +568,7 @@ function renderAll() {
         '<div class="record-item"><h4>Highest Category</h4><strong>' + topCategory + " (₹" + topAmount + ")</strong></div>" +
         '<div class="record-item"><h4>Total Transactions</h4><strong>' + expenses.length + "</strong></div>" +
         '<div class="record-item"><h4>Monthly Savings</h4><strong>₹' + balance + "</strong></div>";
-
-    // Goals
+    
     if (goals.length > 0) {
         let firstPct = Math.round((goals[0].saved / goals[0].target) * 100);
         document.getElementById("dashboard-goal").innerHTML =
@@ -615,7 +598,7 @@ function renderAll() {
     }
     document.getElementById("goals-grid").innerHTML = goalsHTML;
 
-    // Recurring Bills
+
     let billsHTML = "";
     for (let i = 0; i < bills.length; i++) {
         let b = bills[i];
